@@ -1,0 +1,13 @@
+<div class="gadgets-container">
+    <div class="gadget-card">
+        <div class="image-wrapper">
+            <img [src]="product?.image" alt="Gadget image" class="gadget-image" width="300" height="300">
+        </div>
+        <div class="gadget-details">
+            <h2 class="gadget-title">{{ product?.title }}</h2>
+            <p class="gadget-price">{{ product?.price | currency }}</p>
+            <p class="gadget-description">{{ product?.description }}</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+    </div>
+</div>

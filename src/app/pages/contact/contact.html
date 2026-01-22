@@ -1,0 +1,28 @@
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-breadcrumb">Home / Contact</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container contact-grid">
+    <div class="contact-form">
+      <h2>Send a Message</h2>
+      <form (ngSubmit)="submitForm()">
+        <input type="text" placeholder="Full name" [(ngModel)]="formData.name" name="name" required />
+        <input type="email" placeholder="Email" [(ngModel)]="formData.email" name="email" required />
+        <input type="text" placeholder="Subject" [(ngModel)]="formData.subject" name="subject" />
+        <textarea placeholder="Message" [(ngModel)]="formData.message" name="message" rows="6" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <aside class="contact-side">
+      <h3>Visit Our Store</h3>
+      <p>123 Fashion Ave<br/>New York, NY</p>
+      <h3>Customer Care</h3>
+      <p>support@zyra.com<br/>+1 (555) 123-4567</p>
+    </aside>
+  </div>
+</section>

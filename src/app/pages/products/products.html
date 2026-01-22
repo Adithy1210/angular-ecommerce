@@ -1,0 +1,55 @@
+<!-- Products Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Our Gadgets Collection</h1>
+    <p class="page-breadcrumb">Home / Gadgets</p>
+  </div>
+</section>
+
+<!-- Loading & Error States -->
+<section class="products-section loading-container" *ngIf="loading">
+  <div class="container">
+    <p class="loading-text">Loading collections...</p>
+  </div>
+</section>
+
+<section class="products-section error-container" *ngIf="error">
+  <div class="container">
+    <p class="error-text">{{ error }}</p>
+  </div>
+</section>
+
+<!-- Products Grid -->
+<section class="products-section" *ngIf="!loading && !error && products.length > 0">
+  <div class="container">
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let product of products" style="cursor: pointer;">
+        <div class="product-image-placeholder" [routerLink]="['/product', product.id]">
+          <img [src]="product.image" [alt]="product.title" class="product-img" />
+        </div>
+        <div class="product-info">
+          <h3 class="product-name" [routerLink]="['/product', product.id]">{{ product.title | slice:0:40 }}</h3>
+          <p class="product-rating">⭐ {{ product.rating?.rate || 'N/A' }} ({{ product.rating?.count || 0 }} reviews)</p>
+          <div class="product-meta">
+            <span class="product-price">${{ product.price }}</span>
+            <a class="view-details" [routerLink]="['/product', product.id]">View Details</a>
+          </div>
+          <button 
+            class="add-to-cart-btn" 
+            (click)="addToCart(product, $event)"
+            [disabled]="isAddedToCart(product.id)"
+            [class.added]="isAddedToCart(product.id)">
+            {{ isAddedToCart(product.id) ? '✓ Added' : 'Add to Cart' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Empty State -->
+<section class="products-section" *ngIf="!loading && !error && products.length === 0">
+  <div class="container">
+    <p class="error-text">No gadgets available at the moment.</p>
+  </div>
+</section>

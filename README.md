@@ -1,6 +1,22 @@
-# Project
+# Elextra - Electronic Gadgets Website
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+
+## Features
+
+- **Home Page**: Hero section with carousel, featured products with images, and category showcase
+- **Products Page**: Complete gadgets collection from FakeStore API with product images
+- **Product Detail View**: Single product view with detailed information, images, and specifications
+- **Responsive Design**: Mobile-friendly layout with Bootstrap integration
+- **Navigation**: Clean navbar with routing between pages
+
+## Pages
+
+1. **Home** (`/home`) - Landing page with featured products and categories
+2. **Products** (`/products`) - Complete gadgets catalog
+3. **Product Detail** (`/product/:id`) - Individual product view
+4. **Contact** (`/contact`) - Contact information
+5. **About** (`/about`) - About page
 
 ## Development server
 

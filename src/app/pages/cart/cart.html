@@ -1,0 +1,86 @@
+<!-- Cart Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Shopping Cart</h1>
+    <p class="page-breadcrumb">Home / Cart</p>
+  </div>
+</section>
+
+<!-- Cart Content -->
+<section class="cart-section">
+  <div class="container">
+    <!-- Empty Cart State -->
+    <div class="empty-cart" *ngIf="cartItems.length === 0">
+      <div class="empty-cart-content">
+        <p class="empty-cart-text">Your cart is empty</p>
+        <p class="empty-cart-subtext">Start shopping to add items to your cart</p>
+        <a routerLink="/products" class="continue-shopping-btn">Continue Shopping</a>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="cart-content" *ngIf="cartItems.length > 0">
+      <div class="cart-items">
+        <div class="cart-item" *ngFor="let item of cartItems">
+          <div class="item-image">
+            <img [src]="item.image" [alt]="item.title" />
+          </div>
+          <div class="item-details">
+            <h3 class="item-title">{{ item.title | slice:0:50 }}</h3>
+            <p class="item-price">${{ item.price }}</p>
+          </div>
+          <div class="item-quantity">
+            <label>Quantity:</label>
+            <div class="quantity-controls">
+              <button 
+                class="qty-btn" 
+                (click)="updateQuantity(item.id, item.quantity - 1)"
+                [disabled]="item.quantity <= 1">
+                -
+              </button>
+              <input 
+                type="number" 
+                class="qty-input" 
+                [value]="item.quantity"
+                (change)="updateQuantity(item.id, +$event.target.value)"
+                min="1" />
+              <button 
+                class="qty-btn" 
+                (click)="updateQuantity(item.id, item.quantity + 1)">
+                +
+              </button>
+            </div>
+          </div>
+          <div class="item-total">
+            <p class="subtotal">${{ (item.price * item.quantity).toFixed(2) }}</p>
+          </div>
+          <button 
+            class="remove-btn" 
+            (click)="removeFromCart(item.id)"
+            title="Remove from cart">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>${{ total.toFixed(2) }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span class="shipping">FREE</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total:</span>
+          <span>${{ total.toFixed(2) }}</span>
+        </div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+        <a routerLink="/products" class="continue-shopping">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>

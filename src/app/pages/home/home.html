@@ -1,0 +1,109 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">Elextra</h1>
+    <p class="hero-subtitle"> where innovation meets convenience in online electronics shopping.</p>
+    <button class="btn btn-primary" routerLink="/products">Shop Collections</button>
+  </div>
+<div id="carouselExampleIndicators" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://media-ik.croma.com/prod/https://media.tatacroma.com/Croma%20Assets/CMS/LP%20Page%20Banners/2026/HP%20Rotating%20Banners/JAN/21012026/Desktop/HP_Rotating_TV_21Jan26_enTi1LTrj.jpg?updatedAt=1768907442915" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://media-ik.croma.com/prod/https://media.tatacroma.com/Croma%20Assets/CMS/LP%20Page%20Banners/2026/HP%20Rotating%20Banners/JAN/21012026/Desktop/HP_Rotating_BTHP_21Jan26_JUWQBekpY.jpg?updatedAt=1768907443353" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://media-ik.croma.com/prod/https://media.tatacroma.com/Croma%20Assets/CMS/LP%20Page%20Banners/2026/HP%20Rotating%20Banners/JAN/21012026/Desktop/HP_Rotating_monitor_21Jan26_FiGVUzxBh.jpg?updatedAt=1768907443159" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-description">Handpicked electronics and gadgets</p>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let product of featuredProducts">
+        <div class="product-image">
+          <img [src]="product.image" [alt]="product.name" class="product-img" />
+        </div>
+        <div class="product-content">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-category">{{ product.category }}</p>
+          <p class="product-price">${{ product.price }}</p>
+          <a [routerLink]="['/product', product.id]" class="btn btn-secondary">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all-container">
+      <a routerLink="/products" class="btn btn-outline">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-content">
+      <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+      <p class="newsletter-subtitle">Get exclusive offers and new product updates</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email" class="email-input" />
+        <button class="btn btn-primary">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop" alt="Smartphones" class="category-img" />
+        </div>
+        <h3>Smartphones</h3>
+      </div>
+      <div class="category-card">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=200&fit=crop" alt="Laptops" class="category-img" />
+        </div>
+        <h3>Laptops</h3>
+      </div>
+      <div class="category-card">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop" alt="Wearables" class="category-img" />
+        </div>
+        <h3>Wearables</h3>
+      </div>
+      <div class="category-card">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop" alt="Audio" class="category-img" />
+        </div>
+        <h3>Audio</h3>
+      </div>
+    </div>
+  </div>
+</section>

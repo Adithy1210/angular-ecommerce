@@ -1,0 +1,7 @@
+/* Simple contact page styles */
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;padding:40px 0}
+.contact-form{background:#fff;padding:24px;border-radius:8px;border:1px solid #eee}
+.contact-form h2{margin-bottom:12px;color:#1a2a3a}
+.contact-form input,.contact-form textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #e6e6e6;border-radius:6px}
+.contact-side{background:transparent;padding:24px}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:20px}.contact-side{order:2}}

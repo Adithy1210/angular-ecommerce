@@ -1,0 +1,57 @@
+<section class="product-detail-header">
+  <div class="container">
+    <a routerLink="/home" class="back-link">← Back to Gadgets</a>
+  </div>
+</section>
+
+<section class="product-detail-section" *ngIf="!loading && product">
+  <div class="container detail-grid">
+    <div class="image-column">
+      <div class="image-placeholder">
+        <img [src]="product.image" [alt]="product.title" class="detail-img" />
+      </div>
+    </div>
+    <div class="info-column">
+      <h1 class="product-title">{{ product.title }}</h1>
+      <div class="product-rating">
+        <span class="stars">⭐ {{ product.rating?.rate || 'N/A' }}</span>
+        <span class="review-count">({{ product.rating?.count || 0 }} reviews)</span>
+      </div>
+      <p class="product-category">Category: <strong>{{ product.category }}</strong></p>
+      <p class="product-price">${{ product.price }}</p>
+      <p class="product-desc">{{ product.description }}</p>
+
+      <div class="actions">
+        <button class="btn btn-primary btn-large" (click)="addToCart()" [disabled]="addedToCart">
+          {{ addedToCart ? '✓ Added to Cart' : 'Add to Cart' }}
+        </button>
+        <button class="btn btn-outline btn-large" *ngIf="addedToCart" (click)="goToCart()">
+          View Cart
+        </button>
+        <button class="btn btn-outline btn-large" *ngIf="!addedToCart">Add to Wishlist</button>
+      </div>
+
+      <div class="product-details">
+        <h3>Product Details</h3>
+        <ul>
+          <li>Category: {{ product.category }}</li>
+          <li>Rating: {{ product.rating?.rate }}/5</li>
+          <li>Stock: Available</li>
+          <li>Warranty: 1 Year Manufacturer Warranty</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="product-detail-section" *ngIf="loading">
+  <div class="container">
+    <p class="loading-text">Loading product details...</p>
+  </div>
+</section>
+
+<section class="product-detail-section" *ngIf="!loading && !product">
+  <div class="container">
+    <p class="error-text">Product not found. <a routerLink="/products">Back to Gadgets</a></p>
+  </div>
+</section>
